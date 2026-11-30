@@ -1,0 +1,4 @@
+/* Shared by the public website, guides, downloads and partnership page. */
+:root{--site-font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",sans-serif}
+body{font-family:var(--site-font)}
+button,input,select,textarea{font:inherit}

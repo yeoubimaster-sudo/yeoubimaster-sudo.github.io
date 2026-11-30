@@ -169,3 +169,33 @@ tbody th { width:32%; color:var(--blue); }
   .guide-hero .lead { font-size:17px; }
   .contents { padding:16px; }
 }
+
+/* Match the public homepage typography and quieter section tones. */
+:root { --pale:#f0f7fb; --accent:#d9252a; --accent-hover:#b51e24; --blue:#075e9a; }
+body { font-family:var(--site-font); line-height:1.75; }
+.header-inner { min-height:72px; }
+.brand img { width:58px; height:58px; }
+.nav-cta { display:inline-flex; align-items:center; min-height:44px; }
+h1 { font-size:clamp(2.25rem,4vw,3.25rem); letter-spacing:-.03em; }
+.guide-hero .lead { font-size:1.125rem; font-weight:400; line-height:1.7; }
+.guide-section h2 { font-size:1.75rem; letter-spacing:-.02em; font-weight:750; }
+.guide-section h3,summary { font-weight:650; }
+.guide-section p,.explain-list dd,.platforms ol { font-weight:400; }
+.contents a,.guide-nav a { min-height:44px; display:inline-flex; align-items:center; }
+.contents a { font-weight:600; }
+.guide-nav .all-guides { display:none; }
+.source-note,.updated { font-size:.8125rem; }
+.guide-directory { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 24px; }
+.guide-directory a { display:flex; align-items:center; min-height:48px; padding:12px 0; color:var(--blue); border-bottom:1px solid var(--line); font-size:1rem; }
+.screen-link { position:relative; }
+.screen-link::before { content:'앱 화면 예시'; position:absolute; top:12px; left:12px; padding:4px 9px; border-radius:20px; background:#fff; color:#102f43; font-size:.8125rem; font-weight:650; box-shadow:0 2px 8px #102f4315; }
+@media(max-width:850px) { .guide-nav .all-guides { display:inline-flex; } }
+@media(max-width:540px) {
+ .header-inner { min-height:64px; }
+ .brand img { width:48px; height:48px; }
+ h1 { font-size:2.125rem; letter-spacing:-.03em; }
+ .guide-hero .lead { font-size:1rem; }
+ .guide-section h2 { font-size:1.625rem; }
+ .guide-directory { grid-template-columns:1fr; }
+ .contents { gap:4px 16px; }
+}
