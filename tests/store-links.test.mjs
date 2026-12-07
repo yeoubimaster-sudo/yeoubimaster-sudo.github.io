@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import vm from 'node:vm';
 const source = readFileSync(new URL('../assets/guides/store-links.js', import.meta.url), 'utf8');
-const qr = readFileSync(new URL('../download/index.html', import.meta.url), 'utf8').match(/<script>\s*([\s\S]*?)<\/script>/)[1];
+const downloadPage = readFileSync(new URL('../download/index.html', import.meta.url), 'utf8');
 function environment(pathname, userAgent = '', maxTouchPoints = 0, search = '?email=private@example.invalid&token=secret-fixture', referrer = '') {
   const redirects = [], callbacks = [];
   const status = {};
@@ -66,10 +66,9 @@ test('source label survives guide to download navigation without browser storage
   assert.equal(anchors[2].href,'/admin/');
   assert.equal(anchors[3].href,'https://unrelated.example/');
   const next=environment('/download/','Android',0,'?via=chatgpt','https://yeoubi.ai.kr/cctv/');
-  vm.runInContext(qr,next.context);
-  const ref=new URLSearchParams(new URL(next.redirects[0]).searchParams.get('referrer'));
+  const ref=new URLSearchParams(new URL(next.context.window.BonunStoreLinks.url('android','download')).searchParams.get('referrer'));
   assert.equal(ref.get('utm_campaign'),'bn261123_ai_cg_download');
-  assert.equal(ref.get('utm_content'),'download_qr_redirect');
+  assert.equal(ref.get('utm_content'),'download_download');
 });
 
 test('existing explicit social campaigns retain precedence over referrer labels', () => {
@@ -84,12 +83,14 @@ test('Apple uses the actual console-generated provider and a finite campaign on 
   assert.equal(u.searchParams.get('ct'), 'bn261111_web_vamonos');
   assert.equal(u.searchParams.get('mt'), '8');
 });
-test('the existing QR route redirects iPhone and iPad to Apple, Android to the same app, and leaves desktop selectable', () => {
-  for (const [ua, touch, expected] of [['iPhone',0,'apps.apple.com'], ['Macintosh',5,'apps.apple.com'], ['Android',0,'play.google.com'], ['Macintosh',0,null]]) {
-    const e = environment('/download/', ua, touch); vm.runInContext(qr,e.context);
-    assert.equal(e.redirects.length, expected ? 1 : 0);
-    if(expected) assert.equal(new URL(e.redirects[0]).hostname,expected);
-    if(expected === 'play.google.com') assert.equal(new URLSearchParams(new URL(e.redirects[0]).searchParams.get('referrer')).get('utm_content'),'download_qr_redirect');
+test('the existing QR URL leaves a readable download choice for mobile visitors and crawlers', () => {
+  assert.doesNotMatch(downloadPage, /location\.(replace|assign)|http-equiv=["']refresh/i);
+  assert.match(downloadPage, /https:\/\/apps\.apple\.com\/kr\/app\/id6762339060/);
+  assert.match(downloadPage, /https:\/\/play\.google\.com\/store\/apps\/details\?id=com\.yeoubi\.bonunnalssi2/);
+  for (const [ua, touch] of [['iPhone',0],['Macintosh',5],['Android',0],['Googlebot Smartphone Android',0],['Macintosh',0]]) {
+    const e=environment('/download/',ua,touch);
+    assert.equal(e.redirects.length,0);
+    assert.equal(new URL(e.context.window.BonunStoreLinks.url('android','download')).searchParams.get('id'),'com.yeoubi.bonunnalssi2');
   }
 });
 

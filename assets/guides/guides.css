@@ -125,7 +125,7 @@ tbody th { width:32%; color:var(--blue); }
 .app-example figcaption>strong { display:block; font-size:20px; line-height:1.6; margin-bottom:16px; }
 .app-example p,.service-note p,.quick-answer>p { font-size:16px; }
 .app-example p.capture-note,.service-note p.capture-note { font-size:13px; line-height:1.8; color:var(--muted); }
-.service-note { background:var(--pale); border-left:4px solid var(--sky); padding:20px 24px; margin-bottom:28px; }
+.service-note { background:var(--pale); border:1px solid #c8dce7;border-radius:8px; padding:20px 24px; margin-bottom:28px; }
 .service-note>strong { font-size:18px; }
 .service-note p { margin:12px 0 0; }
 @media(max-width:650px) {
@@ -199,3 +199,8 @@ h1 { font-size:clamp(2.25rem,4vw,3.25rem); letter-spacing:-.03em; }
  .guide-directory { grid-template-columns:1fr; }
  .contents { gap:4px 16px; }
 }
+
+/* Helpful actions remain visible before the long setup instructions. */
+.guide-breadcrumb{font-size:14px;color:var(--blue);margin-bottom:22px}
+.guide-breadcrumb a{text-decoration:underline;text-underline-offset:4px}
+.guide-action{margin:20px 0 0;font-size:16px;font-weight:650}
