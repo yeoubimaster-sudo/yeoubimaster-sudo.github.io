@@ -2,3 +2,5 @@ User-agent: *
 Allow: /
 
 Sitemap: https://yeoubi.ai.kr/sitemap.xml
+
+#DaumWebMasterTool:a49c9b1b40b7885761cb60bea9fcdb2f4b8d917875c49987d9d96d9afdcf602b:52/+Ob5WPIdvMu1wVX31Ew==
