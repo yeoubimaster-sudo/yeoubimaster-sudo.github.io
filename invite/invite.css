@@ -1,0 +1,25 @@
+* {box-sizing:border-box}
+body {
+  margin:0; min-height:100svh; padding:clamp(12px,4vw,36px);
+  display:grid; place-items:center; background:#edf7fc; color:#142639;
+  font:16px/1.55 -apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+  word-break:keep-all; overflow-wrap:anywhere;
+}
+main {width:min(100%,440px); padding:clamp(18px,5vw,32px); background:white; border-radius:26px; box-shadow:0 8px 36px #1e517610}
+header,.ticket,nav {display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+header {color:#006d96; font-weight:700}
+header img {border-radius:11px}
+h1 {font-size:clamp(1.42rem,6.2vw,1.75rem); line-height:1.3; margin:22px 0 10px; letter-spacing:-.03em}
+h2 {font-size:1.05rem; margin:0}
+p {margin:6px 0 16px; color:#41576a}
+.ticket {padding:14px; border-radius:16px; background:#f0f8fc; border:1px dashed #8fc4d8; justify-content:space-between}
+label,small,#help {font-size:.875rem; color:#496479}
+output {display:block; font:700 1.16rem/1.6 ui-monospace,monospace; letter-spacing:.045em; user-select:all; -webkit-user-select:all}
+a,button {cursor:pointer; text-align:center; display:block; padding:12px; min-height:46px; border:0; color:#006889; background:#dcf1fb; border-radius:12px; font:inherit; font-weight:700; text-decoration:none}
+#open {margin-top:14px; padding:15px; color:white; background:#00749d}
+#help:empty {display:none}
+.install {border-top:1px solid #d8e5ed; margin-top:24px; padding-top:18px}
+.install p {font-size:.94rem}
+nav a {flex:1 1 104px; background:white; border:1px solid #c9d9e3; color:#142639; padding:12px 6px}
+small {display:block; margin-top:20px}
+:focus-visible {outline:3px solid #b66c00; outline-offset:3px}
