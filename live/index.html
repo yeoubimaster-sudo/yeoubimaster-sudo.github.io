@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta name="robots" content="noindex">
+  <title>보는날씨 · 현장 영상</title>
+  <meta property="og:title" content="보는날씨 · 현장 영상">
+  <meta property="og:description" content="공유받은 장소의 실시간 영상을 확인하세요.">
+  <link rel="stylesheet" href="./live.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/"><img src="/assets/bonun-weather-logo.png" alt="보는날씨" width="61" height="54"></a>
+    <a id="language" lang="en" href="?lang=en">English</a>
+  </header>
+  <main>
+    <section aria-labelledby="place">
+      <div class="eyebrow" id="kind">현장 영상</div>
+      <h1 id="place">카메라 확인 중</h1>
+      <p id="credit"></p>
+      <div id="stage"><div id="player"></div></div>
+      <p id="message" role="status" aria-live="polite"></p>
+      <div class="actions">
+        <a id="original" hidden rel="noopener noreferrer"></a>
+        <button id="retry" hidden type="button"></button>
+        <a id="open-app" hidden></a>
+      </div>
+    </section>
+    <nav aria-labelledby="more" hidden>
+      <h2 id="more">다른 장소 보기</h2>
+      <div id="alternatives"></div>
+    </nav>
+    <noscript>영상을 보려면 JavaScript를 켜 주세요. Please enable JavaScript to watch the video.</noscript>
+  </main>
+  <script type="module" src="./live.mjs"></script>
+</body>
+</html>
