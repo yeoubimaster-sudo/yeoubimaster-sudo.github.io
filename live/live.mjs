@@ -148,6 +148,9 @@ function mount(item) {
   }
   // A mobile iframe can paint a still image before it accepts its first tap.
   stage.setAttribute('aria-busy','true');
+  // Some long-running live embeds start at the oldest available DVR segment.
+  // Align once, never after the viewer intentionally pauses or seeks.
+  let firstPlay = true;
   window.onYouTubeIframeAPIReady = () => {
     if (stopped) return;
     try {
@@ -174,6 +177,14 @@ function mount(item) {
             if (stopped) return;
             if (data === 0) return fail();
             if ([1,2,3].includes(data)) clearTimeout(promptTimer);
+            if (data === 1 && firstPlay && item.id.startsWith('global_youtube_')) {
+              firstPlay = false;
+              const end = player.getDuration?.();
+              const position = player.getCurrentTime?.();
+              if (Number.isFinite(end) && Number.isFinite(position) && end - position > 120) {
+                player.seekTo(end, true);
+              }
+            }
             if (data === 3) {
               message.textContent = text('다시 연결하고 있어요.', 'Reconnecting…');
               if (!buffering) wait(15);
