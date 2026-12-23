@@ -1,4 +1,4 @@
-import {active, camera, picks, reviewedChannel, pageLink, loadReview} from './catalog.mjs';
+import {active, camera, picks, roadPicks, reviewedChannel, pageLink, loadReview} from './catalog.mjs';
 import {playHls, playIts} from './media.mjs';
 import {previewPicks} from './utic.mjs';
 
@@ -29,8 +29,11 @@ async function readReview() {
 async function lookup(key) {
   if (!key?.startsWith('global_youtube_')) {
     const item = await camera(key,en);
-    // The production ITS resolver is unavailable. Preserve the exact app target.
-    return item?.its ? {...item,embed:false} : item;
+    // The two approved direct links alone have short-lived server-side issuance.
+    // The directory never suggests a trial stream. Retain the original app target.
+    const trial = id === key && roadPicks.includes(key) &&
+      Date.now() < Date.parse('2026-12-23T05:12:00Z');
+    return item?.its && !trial ? {...item,embed:false} : item;
   }
   if (!review || Date.now() >= renewAt) {
     renewAt = Date.now() + 300000;
